@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymTracker.Views.LoginPage"
+             Title="Welcome to Gymtracker_App">
+
+
+
+    <StackLayout Spacing="10"  VerticalOptions="Center" HorizontalOptions="Center">
+        <StackLayout HorizontalOptions="Center">
+            <Label  Text="Please login to continue:"
+                     FontSize="25"
+                     
+                     TextColor="Black"
+                     FontFamily="Consolas"
+                     Padding="5"/>
+     
+        </StackLayout>
+
+        <Grid RowDefinitions="2*,*" Margin="0,10,0,0">
+            <VerticalStackLayout Padding="10" >
+                <Frame BorderColor="Black"
+             CornerRadius="30"
+          
+             Margin="0,-20,0,0"
+             ZIndex="0"
+             Padding="8">
+                    <Frame.Shadow>
+                        <Shadow Brush="Black"
+              Offset="20,20"
+              Radius="10"
+              Opacity="0.9" />
+                    </Frame.Shadow>
+                    <StackLayout Padding="10">
+                        <VerticalStackLayout Padding="10" BackgroundColor="{StaticResource White}">
+                            <Image
+              Source="brushfill.png"
+              HeightRequest="80"
+                  IsVisible="False"
+              HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Padding="10">
+                            <Label FontFamily="Consolas" Text="Username"/>
+                            <Frame CornerRadius="10" Padding="3" Margin="0,10,0,0">
+                                
+                            </Frame>
+                            <VerticalStackLayout Padding="0" Margin="0,5,0,0">
+                                <Label FontFamily="Consolas" Text="Password"/>
+                                <Frame CornerRadius="10" Padding="3" Margin="0,10,0,0">
+                                  
+                                </Frame>
+                            </VerticalStackLayout>
+
+
+                            <Button Margin="0,20,0,0" BackgroundColor="Black"
+                              x:Name="LoginButton"
+                              Command="{Binding NavigateToMainUiCommand}"
+                              Text="Login" VerticalOptions="CenterAndExpand" 
+                              HorizontalOptions="FillAndExpand"/>
+
+                            <BoxView Color="Black"
+                               Margin="0,20,0,0"
+                               HeightRequest="2"
+                               HorizontalOptions="Fill" />
+                            <VerticalStackLayout Padding="10" Margin="0,10,0,0">
+                                <Label HorizontalOptions="Center"
+                              FontAttributes="Bold"
+                              FontFamily="Consolas">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            
+                                            <Span FontFamily="Consolas" FontAttributes="Bold" Text="Register here"
+                TextColor="{StaticResource Primary}"
+                TextDecorations="Underline">
+                                             
+                                            </Span>
+                                            <Span FontFamily="Consolas" FontAttributes="Bold" Text=" if you dont have an account." />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+                    </StackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </Grid>
+    </StackLayout>
+</ContentPage>
