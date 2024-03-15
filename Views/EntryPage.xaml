@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymTracker.Views.EntryPage"
+             xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
+             x:DataType="viewmodel:EntryViewModel"
+             Title="EntryPage">
+    
+    <Grid RowDefinitions="100, Auto, *"
+          ColumnDefinitions=".75*, .25*"
+          Padding="10"
+          ColumnSpacing="10"
+          RowSpacing="10" BackgroundColor="LawnGreen">
+
+        <Label Text="{Binding Text}"
+               FontSize="20"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"/>
+
+        <Button Text="Cancel"
+                Command="{Binding CancelCommand}"/>
+        
+
+    </Grid>
+</ContentPage>

@@ -2,11 +2,94 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="GymTracker.Views.HomePage"
+             xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
+             x:DataType="viewmodel:HomeViewModel"
              Title="HomePage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Home Page"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid RowDefinitions="100, Auto, *"
+          ColumnDefinitions=" 4*, 1*, 1*"
+          Padding="10"
+          ColumnSpacing="10"
+          RowSpacing="10" >
+          
+
+        <Image Grid.ColumnSpan="2"
+               Source="dotnet_bot.png"
+               />
+
+        <Entry Placeholder="Enter exercise"
+               Text="{Binding Text}"
+               Grid.Row="1"/>
+
+        <Button Text="Add"
+                Command="{Binding AddCommand}"
+                Grid.Row="1"
+                Grid.Column="1"/>
+
+        <Button Text="New"
+                Command="{Binding Path=ClickCommand}"
+                Grid.Row="1"
+                Grid.Column="1"
+                Grid.ColumnSpan="2"/>
+
+        <CollectionView Grid.Row="2" Grid.ColumnSpan="2" Grid.RowSpan="2" 
+                        ItemsSource="{Binding Items}">
+            
+            
+            <CollectionView.ItemTemplate>
+                
+                <DataTemplate x:DataType="{x:Type x:String}">
+                    <SwipeView>
+                        <Grid ColumnDefinitions="4*, 1*, 1*">
+                            
+            
+                            
+                          
+
+
+                            <Frame Grid.Column="0">
+                                <Label Text="{Binding .}"
+                                  FontSize="15"
+                                     />
+                                
+                                
+                                
+
+                            </Frame>
+                            
+                            <Label Grid.Column="1" BackgroundColor="LightGreen"
+                              TextColor="Black"
+                               Text="{Binding .}"
+                                    />
+                            <Label Grid.Column="2" BackgroundColor="DarkOrange"
+                              TextColor="Black"
+                               Text="{Binding .}"
+                                      />
+
+                        </Grid>
+                        <SwipeView.LeftItems>
+                            <SwipeItem Text="Remove"
+                              BackgroundColor="Fuchsia"
+                               Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=DeleteCommand}"
+                             CommandParameter="{Binding .}"/>
+                        </SwipeView.LeftItems>
+                    </SwipeView>
+
+                    
+                   
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+           
+        </CollectionView>
+    
+    
+        
+        
+
+
+
+
+
+
+
+    </Grid>
 </ContentPage>

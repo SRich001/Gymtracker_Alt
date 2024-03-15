@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using GymTracker.ViewModels;
+using GymTracker.Views;
+using Microsoft.Extensions.Logging;
 
 namespace GymTracker
 {
@@ -18,6 +20,11 @@ namespace GymTracker
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<HomePage>();
+            builder.Services.AddSingleton<HomeViewModel>();
+
+            builder.Services.AddTransient<EntryPage>();
+            builder.Services.AddTransient<EntryViewModel>();
 
             return builder.Build();
         }
