@@ -1,6 +1,8 @@
-﻿using GymTracker.ViewModels;
+﻿using CommunityToolkit.Maui;
+using GymTracker.ViewModels;
 using GymTracker.Views;
 using Microsoft.Extensions.Logging;
+using CommunityToolkit.Maui;
 
 namespace GymTracker
 {
@@ -10,7 +12,9 @@ namespace GymTracker
         {
             var builder = MauiApp.CreateBuilder();
             builder
+
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

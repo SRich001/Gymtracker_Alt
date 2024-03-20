@@ -4,21 +4,42 @@
              x:Class="GymTracker.Views.EntryPage"
              xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
              x:DataType="viewmodel:EntryViewModel"
-             Title="EntryPage">
+             Title="       Enter New Exercise:">
     
-    <Grid RowDefinitions="100, Auto, *"
-          ColumnDefinitions=".75*, .25*"
+    <Grid RowDefinitions="5*, 10*, 20*, 20*, 20*, 10*"
+          ColumnDefinitions=".25*, .75*"
           Padding="10"
           ColumnSpacing="10"
-          RowSpacing="10" BackgroundColor="LawnGreen">
+          RowSpacing="10">
 
-        <Label Text="{Binding Text}"
-               FontSize="20"
-               HorizontalOptions="Center"
-               VerticalOptions="Center"/>
+
+        <Entry Placeholder="Enter Exercise"
+               Text="{Binding Text}"
+               Grid.Row="1"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"/>
+
+        <Entry Placeholder="Enter Details"
+               Text="{Binding Text2}"
+               Grid.Row="2"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"/>
+
+
+        <Button Text="Save"
+                Grid.Row="5"
+                Grid.Column="1"
+                Command="{Binding SaveCommand}"/>
+
+
 
         <Button Text="Cancel"
+                Grid.Row="5"
+                Grid.Column="0"
                 Command="{Binding CancelCommand}"/>
+        
+        
+           
         
 
     </Grid>

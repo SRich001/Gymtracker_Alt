@@ -8,22 +8,22 @@
     Title="GymTracker">
 
     <TabBar>
-        <Tab Title="HomePage">
+        <Tab Title="Home">
             <ShellContent
-         ContentTemplate="{DataTemplate local:HomePage}"
-         Route="HomePage"/>
+             ContentTemplate="{DataTemplate local:HomePage}"
+             Route="HomePage"/>
         </Tab>
 
-        <Tab Title="ExplorePage">
+        <Tab Title="Explore">
             <ShellContent
-     ContentTemplate="{DataTemplate local:ExplorePage}"
-     Route="ExplorePage" />
+            ContentTemplate="{DataTemplate local:ExplorePage}"
+            Route="ExplorePage" />
         </Tab>
 
-        <Tab Title="SettingsPage">
+        <Tab Title="Settings">
             <ShellContent
-         ContentTemplate="{DataTemplate local:SettingsPage}"
-         Route="SettingsPage" />
+             ContentTemplate="{DataTemplate local:SettingsPage}"
+            Route="SettingsPage" />
         </Tab>
 
     </TabBar>

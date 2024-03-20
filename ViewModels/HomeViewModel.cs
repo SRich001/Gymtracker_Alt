@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using GymTracker.Views;
+using GymTracker.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -10,17 +12,38 @@ using System.Threading.Tasks;
 
 namespace GymTracker.ViewModels
 {
+    
+    [QueryProperty(nameof(Text), nameof(Text))]
+    
+    
+
     public partial class HomeViewModel : ObservableObject
 
     {
-
-
+        
+        
        
       
 
         public HomeViewModel()
         {
+
+
+            MessagingCenter.Subscribe<EntryViewModel>(this, "Hi", (EntryViewModel) =>
+            {
+                Add();
+            });
+
+            //WeakReferenceMessenger.Default.Register<Message>(this, (r, m) =>
+            //{
+            //    OnMessageReceived(m.Value);
+            //});
+
+
+
             Items = new ObservableCollection<string>();
+
+           
         }
 
 
@@ -31,13 +54,39 @@ namespace GymTracker.ViewModels
         string text;
 
 
-        [RelayCommand]
+        
         void Add()
         {
+           
 
-            Items.Add(Text);
-            Text = string.Empty;
+            
+                if (string.IsNullOrWhiteSpace(Text))
+                {
+                return;
+                }
+
+                Items.Add(Text);
+                Text = string.Empty;
+            
+            
         }
+
+
+        //[RelayCommand]
+        //void Recieved()
+        //{
+
+        //}
+
+
+        //private void OnMessageReceived(string message)
+        //{
+        //    Add();
+        //}
+
+
+
+
 
 
         [RelayCommand]
@@ -53,12 +102,13 @@ namespace GymTracker.ViewModels
         [RelayCommand]
         async Task Click(string s)
         {
-            await Shell.Current.GoToAsync($"{nameof(EntryPage)}?Text={s}");
+            
 
+            await Shell.Current.GoToAsync($"{nameof(EntryPage)}?Text={s}");
 
         }
 
-
+        
 
     }
 }

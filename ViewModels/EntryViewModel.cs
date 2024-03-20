@@ -1,5 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using GymTracker.Views;
+using GymTracker.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,14 +15,18 @@ namespace GymTracker.ViewModels
 {
 
 
-    [QueryProperty("Text", "Text")]
+    
     public partial class EntryViewModel : ObservableObject
     {
         [ObservableProperty]
 
         string text;
 
+        [ObservableProperty]
 
+        string text2;
+
+        
         [RelayCommand]
 
         async Task Cancel()
@@ -28,11 +35,22 @@ namespace GymTracker.ViewModels
 
         }
 
+        [RelayCommand]
+        async Task Save()
+        {
+            MessagingCenter.Send<EntryViewModel>(this, "Hi");
+            //WeakReferenceMessenger.Default.Send(new Message("Hi"));
+            await Shell.Current.GoToAsync($"{"BackHome"}?Text={Text}");
+
+        }
+
+        
 
 
 
 
-}
+
+    }
 
 
 }

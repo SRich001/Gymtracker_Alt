@@ -1,29 +1,35 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="GymTracker.Views.HomePage"
              xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
              x:DataType="viewmodel:HomeViewModel"
              Title="HomePage">
+
+    <!--<ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior Command="{Binding RecievedCommand}"/>
+    </ContentPage.Behaviors>-->
+
     <Grid RowDefinitions="100, Auto, *"
           ColumnDefinitions=" 4*, 1*, 1*"
           Padding="10"
           ColumnSpacing="10"
           RowSpacing="10" >
-          
 
-        <Image Grid.ColumnSpan="2"
-               Source="dotnet_bot.png"
-               />
+        <!--<Label
+            FontSize="50"
+            Text="{}"/>-->
 
-        <Entry Placeholder="Enter exercise"
+
+        <!--<Entry Placeholder="Enter exercise"
                Text="{Binding Text}"
-               Grid.Row="1"/>
+               Grid.Row="1"/>-->
 
-        <Button Text="Add"
+        <!--<Button Text="Add"
                 Command="{Binding AddCommand}"
                 Grid.Row="1"
-                Grid.Column="1"/>
+                Grid.Column="1"/>-->
 
         <Button Text="New"
                 Command="{Binding Path=ClickCommand}"
@@ -31,7 +37,7 @@
                 Grid.Column="1"
                 Grid.ColumnSpan="2"/>
 
-        <CollectionView Grid.Row="2" Grid.ColumnSpan="2" Grid.RowSpan="2" 
+        <CollectionView x:Name="ItemList" Grid.Row="2" Grid.ColumnSpan="2" Grid.RowSpan="2" 
                         ItemsSource="{Binding Items}">
             
             
