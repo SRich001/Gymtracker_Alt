@@ -7,9 +7,9 @@
              x:DataType="viewmodel:HomeViewModel"
              Title="HomePage">
 
-    <!--<ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior Command="{Binding RecievedCommand}"/>
-    </ContentPage.Behaviors>-->
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior Command="{Binding RecievedCommand}" EventName="Appearing"/>
+    </ContentPage.Behaviors>
 
     <Grid RowDefinitions="100, Auto, *"
           ColumnDefinitions=" 4*, 1*, 1*"
@@ -17,20 +17,7 @@
           ColumnSpacing="10"
           RowSpacing="10" >
 
-        <!--<Label
-            FontSize="50"
-            Text="{}"/>-->
-
-
-        <!--<Entry Placeholder="Enter exercise"
-               Text="{Binding Text}"
-               Grid.Row="1"/>-->
-
-        <!--<Button Text="Add"
-                Command="{Binding AddCommand}"
-                Grid.Row="1"
-                Grid.Column="1"/>-->
-
+    
         <Button Text="New"
                 Command="{Binding Path=ClickCommand}"
                 Grid.Row="1"
@@ -47,19 +34,11 @@
                     <SwipeView>
                         <Grid ColumnDefinitions="4*, 1*, 1*">
                             
-            
-                            
-                          
-
-
+                                                                 
                             <Frame Grid.Column="0">
                                 <Label Text="{Binding .}"
                                   FontSize="15"
-                                     />
-                                
-                                
-                                
-
+                                    />
                             </Frame>
                             
                             <Label Grid.Column="1" BackgroundColor="LightGreen"

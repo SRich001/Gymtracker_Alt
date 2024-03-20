@@ -13,9 +13,7 @@ namespace GymTracker.ViewModels
 
 
 {
-
-
-    
+   
     public partial class EntryViewModel : ObservableObject
     {
         [ObservableProperty]
@@ -38,17 +36,11 @@ namespace GymTracker.ViewModels
         [RelayCommand]
         async Task Save()
         {
-            MessagingCenter.Send<EntryViewModel>(this, "Hi");
-            //WeakReferenceMessenger.Default.Send(new Message("Hi"));
+            MessagingCenter.Send<EntryViewModel>(this, "Hi");         
             await Shell.Current.GoToAsync($"{"BackHome"}?Text={Text}");
 
         }
-
         
-
-
-
-
 
     }
 

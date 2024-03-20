@@ -14,78 +14,34 @@ namespace GymTracker.ViewModels
 {
     
     [QueryProperty(nameof(Text), nameof(Text))]
-    
-    
-
+       
     public partial class HomeViewModel : ObservableObject
 
     {
-        
-        
-       
-      
-
+                       
         public HomeViewModel()
-        {
-
-
-            MessagingCenter.Subscribe<EntryViewModel>(this, "Hi", (EntryViewModel) =>
-            {
-                Add();
-            });
-
-            //WeakReferenceMessenger.Default.Register<Message>(this, (r, m) =>
-            //{
-            //    OnMessageReceived(m.Value);
-            //});
-
-
-
-            Items = new ObservableCollection<string>();
-
-           
+        {     
+           Items = new ObservableCollection<string>();          
         }
-
 
         [ObservableProperty]
         ObservableCollection<string> items;
 
         [ObservableProperty]
         string text;
+             
 
-
-        
-        void Add()
+        [RelayCommand]
+        void Recieved()
         {
-           
-
-            
-                if (string.IsNullOrWhiteSpace(Text))
+            if (string.IsNullOrWhiteSpace(Text))
                 {
                 return;
-                }
+            }
 
-                Items.Add(Text);
-                Text = string.Empty;
-            
-            
+            Items.Add(Text);
+            Text = string.Empty;
         }
-
-
-        //[RelayCommand]
-        //void Recieved()
-        //{
-
-        //}
-
-
-        //private void OnMessageReceived(string message)
-        //{
-        //    Add();
-        //}
-
-
-
 
 
 
@@ -103,12 +59,9 @@ namespace GymTracker.ViewModels
         async Task Click(string s)
         {
             
-
             await Shell.Current.GoToAsync($"{nameof(EntryPage)}?Text={s}");
 
-        }
-
-        
+        }        
 
     }
 }
