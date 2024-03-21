@@ -24,22 +24,46 @@ namespace GymTracker.ViewModels
 
         string text2;
 
-        
+
+        [ObservableProperty]
+
+        public double sets;
+
+        [ObservableProperty]
+
+        public double reps;
+
+
+
+        [ObservableProperty]
+
+        double repValue;
+
+        [ObservableProperty]
+
+        string empty;
+
+
         [RelayCommand]
 
         async Task Cancel()
         {
-            await Shell.Current.GoToAsync("..");
+           
+            await Shell.Current.GoToAsync($"{"BackHome"}?Text={Empty}");
 
         }
 
         [RelayCommand]
         async Task Save()
         {
-            MessagingCenter.Send<EntryViewModel>(this, "Hi");         
+                    
             await Shell.Current.GoToAsync($"{"BackHome"}?Text={Text}");
 
         }
+
+
+        
+
         
 
     }

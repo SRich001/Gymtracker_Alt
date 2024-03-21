@@ -6,8 +6,8 @@
              x:DataType="viewmodel:EntryViewModel"
              Title="       Enter New Exercise:">
     
-    <Grid RowDefinitions="5*, 10*, 20*, 20*, 20*, 10*"
-          ColumnDefinitions=".25*, .75*"
+    <Grid RowDefinitions="5*, 10*, 10*, 10*, 10*, 10*, 5*"
+          ColumnDefinitions=".30*, .35*, .35*"
           Padding="10"
           ColumnSpacing="10"
           RowSpacing="10">
@@ -17,24 +17,85 @@
                Text="{Binding Text}"
                Grid.Row="1"
                Grid.Column="0"
-               Grid.ColumnSpan="2"/>
+               Grid.ColumnSpan="3"/>
 
         <Entry Placeholder="Enter Details"
                Text="{Binding Text2}"
                Grid.Row="2"
                Grid.Column="0"
-               Grid.ColumnSpan="2"/>
+               Grid.ColumnSpan="3"/>
+
+
+        <Label x:Name="repLabel"
+            Grid.Row="4" 
+             Grid.Column="0"
+             Text="Choose number of reps:"
+            FontSize="15"
+
+            />
+
+        <Label x:Name="setLabel"
+               Grid.Row="3" 
+               Grid.Column="0"
+               Text="Choose number of sets:"
+               FontSize="15"
+               
+               />
+
+        <Stepper x:Name="setStepper" 
+          Grid.Row="3"
+          Grid.Column="1"
+          Minimum="0"
+          Maximum="99"
+          Increment="1"
+          Value="{Binding Sets}"
+          
+                        />
+
+        <Stepper x:Name="repStepper" 
+            Grid.Row="4"
+            Grid.Column="1"
+            Minimum="0"
+            Maximum="99"
+            Increment="1"
+            Value="{Binding Reps}"
+            
+             />
+
+        <Label x:Name="setVal"
+          Grid.Row="3" 
+          Grid.Column="2"
+          BackgroundColor="Lavender"
+          FontSize="20"
+          Text="{Binding Sets}"
+       
+       />
+
+           
+        <Label x:Name="repVal"
+               Grid.Row="4" 
+               Grid.Column="2"
+               BackgroundColor="Lavender"
+               FontSize="20"
+               Text="{Binding Reps}"
+
+           />
+
+
+
+
 
 
         <Button Text="Save"
-                Grid.Row="5"
+                Grid.Row="6"
                 Grid.Column="1"
+                Grid.ColumnSpan="2"
                 Command="{Binding SaveCommand}"/>
 
 
 
         <Button Text="Cancel"
-                Grid.Row="5"
+                Grid.Row="6"
                 Grid.Column="0"
                 Command="{Binding CancelCommand}"/>
                                
