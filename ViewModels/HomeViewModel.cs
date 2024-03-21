@@ -59,9 +59,18 @@ namespace GymTracker.ViewModels
         async Task Click(string s)
         {
             
-            await Shell.Current.GoToAsync($"{nameof(EntryPage)}?Text={s}");
+            await Shell.Current.GoToAsync(nameof(EntryPage));
 
-        }        
+        }
+
+
+        [RelayCommand]
+        async Task Edit(string s)
+        {
+            await Shell.Current.GoToAsync($"{nameof(EditPage)}?Text={s}");
+        }
+        
+
 
     }
 }
