@@ -7,11 +7,17 @@ public partial class HomePage : ContentPage
 	public HomePage(HomeViewModel vm)
 	{
 		InitializeComponent();
+		
 		BindingContext = vm;
+		
 	}
 
-    private void Button_Clicked(object sender, EventArgs e)
-    {
+	//protected override async void OnAppearing()
 
-    }
+	//{
+
+		
+
+	//}
+
 }
