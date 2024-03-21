@@ -10,6 +10,8 @@ namespace GymTracker
 
             Routing.RegisterRoute(nameof(EntryPage), typeof(EntryPage));
             Routing.RegisterRoute("BackHome", typeof(HomePage));
+            Routing.RegisterRoute(nameof(EditPage), typeof(EditPage));
+
 
 
 

@@ -25,6 +25,7 @@
                 Grid.ColumnSpan="2"/>
 
         <CollectionView x:Name="ItemList" Grid.Row="2" Grid.ColumnSpan="2" Grid.RowSpan="2" 
+                        SelectionMode="None"
                         ItemsSource="{Binding Items}">
             
             
@@ -36,6 +37,12 @@
                             
                                                                  
                             <Frame Grid.Column="0">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                          Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=EditCommand}"
+                                          CommandParameter="{Binding .}"/>
+                                    
+                                </Frame.GestureRecognizers>
                                 <Label Text="{Binding .}"
                                   FontSize="15"
                                     />

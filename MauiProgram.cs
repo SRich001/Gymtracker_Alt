@@ -30,6 +30,9 @@ namespace GymTracker
             builder.Services.AddTransient<EntryPage>();
             builder.Services.AddTransient<EntryViewModel>();
 
+            builder.Services.AddTransient<EditPage>();
+            builder.Services.AddTransient<EditViewModel>();
+
             return builder.Build();
         }
     }
