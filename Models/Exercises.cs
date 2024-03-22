@@ -21,10 +21,10 @@ namespace GymTracker.Models
              public string Desc { get; set; }
 
              [Column("sets")]
-             public string Sets { get; set; }
+             public double Sets { get; set; }
 
              [Column("reps")]
-             public string Reps { get; set; }
+             public double Reps { get; set; }
 
              [Column("created_at", ignoreOnInsert: true)]
              public DateTime CreatedAt { get; set; }

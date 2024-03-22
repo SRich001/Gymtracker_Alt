@@ -10,4 +10,7 @@ public partial class EntryPage : ContentPage
 		BindingContext = vm;
 
 	}
+
 }
+
+ 

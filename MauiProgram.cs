@@ -1,8 +1,12 @@
 ﻿using CommunityToolkit.Maui;
 using GymTracker.ViewModels;
 using GymTracker.Views;
+using GymTracker.Models;
 using Microsoft.Extensions.Logging;
 using CommunityToolkit.Maui;
+using GymTracker.Services;
+using Supabase;
+
 
 namespace GymTracker
 {
@@ -21,8 +25,15 @@ namespace GymTracker
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            var url = AppConfig.SUPABASE_URL;
+            var key = AppConfig.SUPABASE_KEY;
+            builder.Services.AddSingleton(provider => new Supabase.Client(url, key));
+
+            builder.Services.AddSingleton<IDataService, DataService>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
+            
 #endif
             builder.Services.AddSingleton<HomePage>();
             builder.Services.AddSingleton<HomeViewModel>();

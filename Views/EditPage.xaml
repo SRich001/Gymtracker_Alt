@@ -4,15 +4,23 @@
              x:Class="GymTracker.Views.EditPage"
              xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
              x:DataType="viewmodel:EditViewModel"
-             Title=     "Edit Exercise Details">
+             Title=     "">
     
     <Grid RowDefinitions="5*, 10*, 10*, 10*, 10*, 10*, 5*"
           ColumnDefinitions=".30*, .35*, .35*"
           Padding="10"
           ColumnSpacing="10"
           RowSpacing="10">
-        
-        
+
+
+        <Label Grid.Row="0"
+           Grid.Column="0"
+           Grid.ColumnSpan="3"
+           HorizontalOptions="Center"
+           FontSize="25"
+           Text="Edit Exercise Info:"/>
+
+
 
         <Entry Placeholder="{Binding Text}"
         Text="{Binding Text}"

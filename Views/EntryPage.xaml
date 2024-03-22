@@ -4,7 +4,7 @@
              x:Class="GymTracker.Views.EntryPage"
              xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
              x:DataType="viewmodel:EntryViewModel"
-             Title="       Enter New Exercise:">
+             Title="">
     
     <Grid RowDefinitions="5*, 10*, 10*, 10*, 10*, 10*, 5*"
           ColumnDefinitions=".30*, .35*, .35*"
@@ -14,16 +14,23 @@
 
 
         <Entry Placeholder="Enter Exercise"
-               Text="{Binding Text}"
+               Text="{Binding ExerciseName}"
                Grid.Row="1"
                Grid.Column="0"
                Grid.ColumnSpan="3"/>
 
         <Entry Placeholder="Enter Details"
-               Text="{Binding Text2}"
+               Text="{Binding ExerciseDesc}"
                Grid.Row="2"
                Grid.Column="0"
                Grid.ColumnSpan="3"/>
+
+        <Label Grid.Row="0"
+           Grid.Column="0"
+           Grid.ColumnSpan="3"
+           HorizontalOptions="Center"
+           FontSize="25"
+           Text="Enter Exercise Info:"/>
 
 
         <Label x:Name="repLabel"
@@ -48,7 +55,7 @@
           Minimum="0"
           Maximum="99"
           Increment="1"
-          Value="{Binding Sets}"
+          Value="{Binding ExerciseSets}"
           
                         />
 
@@ -58,7 +65,7 @@
             Minimum="0"
             Maximum="99"
             Increment="1"
-            Value="{Binding Reps}"
+            Value="{Binding ExerciseReps}"
             
              />
 
@@ -67,7 +74,7 @@
           Grid.Column="2"
           BackgroundColor="Lavender"
           FontSize="20"
-          Text="{Binding Sets}"
+          Text="{Binding ExerciseSets}"
        
        />
 
@@ -77,7 +84,7 @@
                Grid.Column="2"
                BackgroundColor="Lavender"
                FontSize="20"
-               Text="{Binding Reps}"
+               Text="{Binding ExerciseReps}"
 
            />
 
