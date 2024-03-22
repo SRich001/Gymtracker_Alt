@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GymTracker.Models;
+using GymTracker.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,41 +13,36 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace GymTracker.ViewModels
 {
-    [QueryProperty(nameof(Text), nameof(Text))]
+    [QueryProperty(nameof(Exercise), "ExerciseObject")]
     public partial class EditViewModel : ObservableObject
     {
-        [ObservableProperty]
 
-        string text;
-
-        [ObservableProperty]
-
-        string text2;
-
+        private readonly IDataService _dataService;
 
         [ObservableProperty]
-
-        public double sets;
-
-        [ObservableProperty]
-
-        public double reps;
+        private Exercise _exercise;
 
 
 
-       
+        public EditViewModel(IDataService dataService)
+        {
+           
+            _dataService = dataService;
 
-        [ObservableProperty]
 
-        string empty;
+
+
+        }
+
+
+
 
 
         [RelayCommand]
-
         async Task Cancel()
         {
 
-            await Shell.Current.GoToAsync($"{"BackHome"}?Text={Empty}");
+            await Shell.Current.GoToAsync("BackHome");
 
         }
 
@@ -53,9 +50,36 @@ namespace GymTracker.ViewModels
         async Task Save()
         {
 
-            await Shell.Current.GoToAsync($"{"BackHome"}?Text={Text}");
+            if (!string.IsNullOrEmpty(Exercise.Name))
+            {
+                await _dataService.UpdateExercise(Exercise);
+
+
+                await Shell.Current.GoToAsync("BackHome");
+            }
+
+            else
+            {
+                await Shell.Current.DisplayAlert("Error", "No title!", "OK");
+            }
 
         }
+
+
+      
+
+
+
+
+
+
+
+        //[ObservableProperty]
+
+        //string empty;
+
+
+        //[RelayCommand]
     }
 
 }

@@ -70,10 +70,15 @@ namespace GymTracker.ViewModels
 
 
         [RelayCommand]
-        async Task Edit(string s)
+        private async Task Edit(Exercise exercise) => await Shell.Current.GoToAsync("EditPage", new Dictionary<string, object>
         {
-            await Shell.Current.GoToAsync($"{nameof(EditPage)}?Text={s}");
+            {"ExerciseObject", exercise}
         }
+
+         );
+        
+            
+        
         
 
 
