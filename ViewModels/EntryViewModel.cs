@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using GymTracker.Services;
 
 namespace GymTracker.ViewModels
 
@@ -16,28 +17,65 @@ namespace GymTracker.ViewModels
    
     public partial class EntryViewModel : ObservableObject
     {
-        [ObservableProperty]
-
-        string text;
+        private readonly IDataService _dataService;
 
         [ObservableProperty]
-
-        string text2;
-
-
+        private string _exerciseName;
         [ObservableProperty]
-
-        public double sets;
-
+        private string _exerciseDesc;
         [ObservableProperty]
-
-        public double reps;
-
-
-
+        private double _exerciseSets;
         [ObservableProperty]
+        private double _exerciseReps;
 
-        double repValue;
+        public EntryViewModel(IDataService dataService)
+        {
+            _dataService = dataService;
+        }
+
+        [RelayCommand]
+        private async Task Save()
+        {
+            Exercise exercise = new()
+            {
+                Name = ExerciseName,
+                Desc = ExerciseDesc,
+                Sets = ExerciseSets,
+                Reps = ExerciseReps
+
+            };
+            await _dataService.CreateExercise(exercise);
+
+            await Shell.Current.GoToAsync("BackHome");
+
+        }
+
+
+
+
+
+        //[ObservableProperty]
+
+        //string text;
+
+        //[ObservableProperty]
+
+        //string text2;
+
+
+        //[ObservableProperty]
+
+        //public double sets;
+
+        //[ObservableProperty]
+
+        //public double reps;
+
+
+
+        //[ObservableProperty]
+
+        //double repValue;
 
         [ObservableProperty]
 
@@ -53,13 +91,13 @@ namespace GymTracker.ViewModels
 
         }
 
-        [RelayCommand]
-        async Task Save()
-        {
+        //[RelayCommand]
+        //async Task Save()
+        //{
                     
-            await Shell.Current.GoToAsync($"{"BackHome"}?Text={Text}");
+        //    await Shell.Current.GoToAsync($"{"BackHome"}?Text={Text}");
 
-        }
+        //}
 
 
         

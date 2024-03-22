@@ -4,24 +4,32 @@
              x:Class="GymTracker.Views.EditPage"
              xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
              x:DataType="viewmodel:EditViewModel"
-             Title=     "Edit Exercise Details">
+             Title=     "">
     
     <Grid RowDefinitions="5*, 10*, 10*, 10*, 10*, 10*, 5*"
           ColumnDefinitions=".30*, .35*, .35*"
           Padding="10"
           ColumnSpacing="10"
           RowSpacing="10">
-        
-        
 
-        <Entry Placeholder="{Binding Text}"
-        Text="{Binding Text}"
+
+        <Label Grid.Row="0"
+           Grid.Column="0"
+           Grid.ColumnSpan="3"
+           HorizontalOptions="Center"
+           FontSize="25"
+           Text="Edit Exercise Info:"/>
+
+
+
+        <Entry Placeholder="{Binding Exercise.Name}"
+        Text="{Binding Exercise.Name}"
         Grid.Row="1"
         Grid.Column="0"
         Grid.ColumnSpan="3"/>
 
-        <Entry Placeholder="Enter Details"
-        Text="{Binding Text2}"
+        <Entry Placeholder="{Binding Exercise.Desc}"
+        Text="{Binding Exercise.Desc}"
         Grid.Row="2"
         Grid.Column="0"
         Grid.ColumnSpan="3"/>
@@ -49,7 +57,7 @@
          Minimum="0"
          Maximum="99"
          Increment="1"
-         Value="{Binding Sets}"
+         Value="{Binding Exercise.Sets}"
    
                  />
 
@@ -59,7 +67,7 @@
            Minimum="0"
            Maximum="99"
            Increment="1"
-           Value="{Binding Reps}"
+           Value="{Binding Exercise.Reps}"
      
          />
 
@@ -68,7 +76,7 @@
           Grid.Column="2"
           BackgroundColor="Lavender"
           FontSize="20"
-          Text="{Binding Sets}"
+          Text="{Binding Exercise.Sets}"
 
          />
 
@@ -78,7 +86,7 @@
         Grid.Column="2"
         BackgroundColor="Lavender"
         FontSize="20"
-        Text="{Binding Reps}"
+        Text="{Binding Exercise.Reps}"
 
     />
 

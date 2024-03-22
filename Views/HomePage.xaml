@@ -4,11 +4,12 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="GymTracker.Views.HomePage"
              xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
+             xmlns:model="clr-namespace:GymTracker.Models"
              x:DataType="viewmodel:HomeViewModel"
-             Title="HomePage">
+             Title="">
 
     <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior Command="{Binding RecievedCommand}" EventName="Appearing"/>
+        <toolkit:EventToCommandBehavior Command="{Binding ShowCommand}" EventName="Appearing"/>
     </ContentPage.Behaviors>
 
     <Grid RowDefinitions="100, Auto, *"
@@ -17,23 +18,32 @@
           ColumnSpacing="10"
           RowSpacing="10" >
 
-    
+        <Label Grid.Row="0"
+               Grid.Column="0"
+               Grid.ColumnSpan="3"
+               HorizontalOptions="Center"
+               FontSize="25"
+               Text="My Exercise Routine:"/>
+        
+        
         <Button Text="New"
                 Command="{Binding Path=ClickCommand}"
                 Grid.Row="1"
                 Grid.Column="1"
                 Grid.ColumnSpan="2"/>
 
-        <CollectionView x:Name="ItemList" Grid.Row="2" Grid.ColumnSpan="2" Grid.RowSpan="2" 
+        <CollectionView x:Name="ItemList" Grid.Row="2" Grid.ColumnSpan="3" Grid.RowSpan="2" 
                         SelectionMode="None"
-                        ItemsSource="{Binding Items}">
+                        ItemsSource="{Binding Exercises}">
             
             
             <CollectionView.ItemTemplate>
                 
-                <DataTemplate x:DataType="{x:Type x:String}">
+                <DataTemplate x:DataType="model:Exercise">
                     <SwipeView>
-                        <Grid ColumnDefinitions="4*, 1*, 1*">
+                        <Grid ColumnDefinitions="3*, 2*, 2*">
+                            
+                     
                             
                                                                  
                             <Frame Grid.Column="0">
@@ -43,19 +53,31 @@
                                           CommandParameter="{Binding .}"/>
                                     
                                 </Frame.GestureRecognizers>
-                                <Label Text="{Binding .}"
-                                  FontSize="15"
+                                <Label Text="{Binding Name}"
+                                  FontSize="Medium"
                                     />
                             </Frame>
+
+                            <Frame Grid.Column="1" BackgroundColor="LightGreen">
+                                <Label Grid.Column="1" 
+                                       FontSize="Large"                                      
+                                TextColor="Black"
+                                Text="{Binding Sets}"
+                                />
+
+                                
+                            </Frame>
+
+                            <Frame Grid.Column="2" BackgroundColor="DarkOrange">
+                                 <Label Grid.Column="2" 
+                                        FontSize="Large"                                        
+                                  TextColor="Black"
+                                  Text="{Binding Reps}"
+                                       />
+                                
+                            </Frame>
                             
-                            <Label Grid.Column="1" BackgroundColor="LightGreen"
-                              TextColor="Black"
-                               Text="{Binding .}"
-                                    />
-                            <Label Grid.Column="2" BackgroundColor="DarkOrange"
-                              TextColor="Black"
-                               Text="{Binding .}"
-                                      />
+                            
 
                         </Grid>
                         <SwipeView.LeftItems>
@@ -72,16 +94,7 @@
             </CollectionView.ItemTemplate>
            
         </CollectionView>
-    
-    
-        
-        
-
-
-
-
-
-
+   
 
     </Grid>
 </ContentPage>
