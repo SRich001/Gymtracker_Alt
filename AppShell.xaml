@@ -14,11 +14,6 @@
              Route="HomePage"/>
         </Tab>
 
-        <Tab Title="Explore">
-            <ShellContent
-            ContentTemplate="{DataTemplate local:ExplorePage}"
-            Route="ExplorePage" />
-        </Tab>
 
         <Tab Title="Settings">
             <ShellContent

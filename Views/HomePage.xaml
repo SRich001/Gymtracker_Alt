@@ -46,7 +46,7 @@
                      
                             
                                                                  
-                            <Frame Grid.Column="0">
+                            <Frame Grid.Column="0" BackgroundColor="DimGrey">
                                 <Frame.GestureRecognizers>
                                     <TapGestureRecognizer
                                           Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=EditCommand}"
@@ -54,26 +54,46 @@
                                     
                                 </Frame.GestureRecognizers>
                                 <Label Text="{Binding Name}"
+                                       TextColor="White"
                                   FontSize="Medium"
                                     />
                             </Frame>
 
-                            <Frame Grid.Column="1" BackgroundColor="LightGreen">
-                                <Label Grid.Column="1" 
-                                       FontSize="Large"                                      
-                                TextColor="Black"
-                                Text="{Binding Sets}"
-                                />
+                            <Frame Grid.Column="1" BackgroundColor="MidnightBlue">
+                                <Grid ColumnDefinitions="3*,7*">
+                                <Label Grid.Column="0" 
+                                       FontSize="Medium"                                        
+                                       TextColor="LightYellow"
+                                       Text="{Binding Sets}"
+                                            />
+                                    <Label Grid.Column="1" 
+                                           FontSize="Medium"                                        
+                                       TextColor="LightYellow"
+                                        Text="Sets"
+      
+                                                />
+                                </Grid>
 
-                                
+
                             </Frame>
 
-                            <Frame Grid.Column="2" BackgroundColor="DarkOrange">
-                                 <Label Grid.Column="2" 
-                                        FontSize="Large"                                        
-                                  TextColor="Black"
-                                  Text="{Binding Reps}"
+                            <Frame Grid.Column="2" BackgroundColor="Indigo">
+                                <Grid ColumnDefinitions="3*,7*">
+                                    <Label Grid.Column="0" 
+                                      FontSize="Medium"                                        
+                                      TextColor="LightYellow"
+                                      Text="{Binding Reps}"
                                        />
+                                    <Label Grid.Column="1" 
+                                     FontSize="Medium"                                        
+                                       TextColor="LightYellow"
+                                     Text="Reps"
+                                      
+                                      />
+
+
+                                </Grid>
+                                
                                 
                             </Frame>
                             
