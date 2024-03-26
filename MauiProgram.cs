@@ -38,6 +38,10 @@ namespace GymTracker
             builder.Services.AddSingleton<HomePage>();
             builder.Services.AddSingleton<HomeViewModel>();
 
+            builder.Services.AddSingleton<SettingsPage>();
+            builder.Services.AddSingleton<SettingsViewModel>();
+
+
             builder.Services.AddTransient<EntryPage>();
             builder.Services.AddTransient<EntryViewModel>();
 
