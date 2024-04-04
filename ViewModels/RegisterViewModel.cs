@@ -38,6 +38,13 @@ namespace GymTracker.ViewModels
             await Shell.Current.GoToAsync("BackHome");
         }
 
+        [RelayCommand]
+        async Task Cancel()
+        {
+            
+            await Shell.Current.GoToAsync(nameof(LoginPage));
+        }
+
 
     }
 }
