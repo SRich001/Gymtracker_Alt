@@ -1,12 +1,38 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="GymTracker.Views.RegisterPage"
-             Title="RegisterPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             xmlns:viewmodel="clr-namespace:GymTracker.ViewModels"
+             x:DataType="viewmodel:RegisterViewModel"
+             Title="">
+
+    <Grid RowDefinitions="20*, 20*, 20*, 20*, 20*"
+          ColumnDefinitions="30*, 60*"
+          Padding="10"
+          ColumnSpacing="10"
+          RowSpacing="10">
+
+       <Entry Placeholder="Enter email here"
+       Text="{Binding Email}"
+       Grid.Row="2"
+       Grid.Column="1"/>
+
+       <Entry Placeholder="Enter password here"
+        Text="{Binding Password}"
+        IsPassword="True"
+        Grid.Row="3"
+        Grid.Column="1"/>
+
+
+        <Button Grid.Row="4"
+               Grid.Column="1"
+               Command="{Binding createUserCommand}"
+               Text="Submit"/>
+
+
+
+
+    </Grid>
+
 </ContentPage>

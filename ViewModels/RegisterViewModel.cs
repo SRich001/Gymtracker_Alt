@@ -17,12 +17,25 @@ namespace GymTracker.ViewModels
 
         }
 
+        [ObservableProperty]
+
+        public string _email;
+
+        [ObservableProperty]
+
+        public string _password;
+
+
+
+        
+
         private Client _client;
 
         [RelayCommand]
         async Task createUser()
         {
-            await _client.Auth.SignUp(email, password);
+            await _client.Auth.SignUp(_email, _password);
+            await Shell.Current.GoToAsync("BackHome");
         }
 
 
