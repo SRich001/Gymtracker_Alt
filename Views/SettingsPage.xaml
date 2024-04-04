@@ -47,7 +47,7 @@
          Grid.ColumnSpan="4"
          Text="Logout"
          FontSize="Medium"
-            />
+         Command="{Binding LogoutCommand}"  />
 
 
 

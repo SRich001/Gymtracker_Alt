@@ -2,6 +2,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Supabase;
+
 using GymTracker.Views;
 using GymTracker.Models;
 using System.Collections.ObjectModel;
@@ -11,14 +13,14 @@ namespace GymTracker.ViewModels
 {
     public partial class SettingsViewModel : ObservableObject
     {
+     
+        private Client _client;
 
-        public SettingsViewModel()
+        public SettingsViewModel(Client client)
         {
+            _client = client;
 
         }
-
-
-   
 
 
 
@@ -33,6 +35,14 @@ namespace GymTracker.ViewModels
         public void Darken()
         {
             App.Current.UserAppTheme = AppTheme.Dark;
+
+        }
+
+        [RelayCommand]
+        async Task Logout()
+        {
+            await _client.Auth.SignOut();
+            await Shell.Current.GoToAsync("//LoginPage");
 
         }
     }

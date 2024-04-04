@@ -7,27 +7,39 @@
     Shell.FlyoutBehavior="Disabled"
     Title="GymTracker">
 
-    <TabBar>
-        <Tab Title="Home">
-            <ShellContent
-             ContentTemplate="{DataTemplate local:HomePage}"
-             Route="HomePage"/>
-        </Tab>
 
-
-        <Tab Title="Settings">
-            <ShellContent
-             ContentTemplate="{DataTemplate local:SettingsPage}"
-            Route="SettingsPage" />
-        </Tab>
-
-    </TabBar>
 
     <ShellContent
         Title="Login"
-        ContentTemplate="{DataTemplate local:LoginPage}"
-        Route="LoginPage"/>
+      ContentTemplate="{DataTemplate local:LoginPage}"
+      Route="LoginPage"/>
+
+
+
+
+
+
+    <Tab Title="Home">
+        <ShellContent
+              ContentTemplate="{DataTemplate local:HomePage}"
+              Route="HomePage"/>
+    </Tab>
+    <Tab Title="Settings">
+            <ShellContent
+              ContentTemplate="{DataTemplate local:SettingsPage}"
+              Route="SettingsPage" />
+    </Tab>
+
+        
 
     
+
+
+    
+
+
+
+
+
 
 </Shell>

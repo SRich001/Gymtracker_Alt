@@ -1,9 +1,13 @@
+using GymTracker.ViewModels;
+
 namespace GymTracker.Views;
 
 public partial class RegisterPage : ContentPage
 {
-	public RegisterPage()
+	public RegisterPage(RegisterViewModel vm)
 	{
 		InitializeComponent();
+
+		BindingContext = vm;
 	}
 }
