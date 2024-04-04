@@ -42,7 +42,7 @@ namespace GymTracker.ViewModels
         async Task Logout()
         {
             await _client.Auth.SignOut();
-            await Shell.Current.GoToAsync(nameof(LoginPage));
+            await Shell.Current.GoToAsync("//LoginPage");
 
         }
     }

@@ -40,7 +40,7 @@ namespace GymTracker.ViewModels
         async Task signIn()
         {
             await _client.Auth.SignIn(_email, _password);
-            await Shell.Current.GoToAsync("BackHome");
+            await Shell.Current.GoToAsync("//HomePage");
         }
 
 
