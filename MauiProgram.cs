@@ -33,20 +33,30 @@ namespace GymTracker
 
 #if DEBUG
             builder.Logging.AddDebug();
-            
+
 #endif
+
+
+            builder.Services.AddSingleton<LoginPage>();
+            builder.Services.AddSingleton<LoginViewModel>();
+
             builder.Services.AddSingleton<HomePage>();
             builder.Services.AddSingleton<HomeViewModel>();
 
             builder.Services.AddSingleton<SettingsPage>();
             builder.Services.AddSingleton<SettingsViewModel>();
 
+            builder.Services.AddSingleton<GuidePage>();
+            builder.Services.AddSingleton<GuideViewModel>();
 
             builder.Services.AddTransient<EntryPage>();
             builder.Services.AddTransient<EntryViewModel>();
 
             builder.Services.AddTransient<EditPage>();
             builder.Services.AddTransient<EditViewModel>();
+
+            builder.Services.AddTransient<RegisterPage>();
+            builder.Services.AddTransient<RegisterViewModel>();
 
             return builder.Build();
         }

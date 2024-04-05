@@ -23,14 +23,18 @@
                Grid.ColumnSpan="3"
                HorizontalOptions="Center"
                FontSize="25"
-               Text="My Exercise Routine:"/>
+               Text="My Exercise Routine:"
+               FontAttributes="Bold"/>
         
         
-        <Button Text="New"
+        <Button Text="+"
+                FontSize="30"
+                FontAttributes="Bold"
                 Command="{Binding Path=ClickCommand}"
                 Grid.Row="1"
                 Grid.Column="1"
-                Grid.ColumnSpan="2"/>
+                Grid.ColumnSpan="2"
+                />
 
         <CollectionView x:Name="ItemList" Grid.Row="2" Grid.ColumnSpan="3" Grid.RowSpan="2" 
                         SelectionMode="None"

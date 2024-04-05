@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="GymTracker.Views.GuidePage"
+             Title="">
+
+    <VerticalStackLayout Spacing="50">
+        
+        <Label
+            Text="Application Guide"
+            FontSize="Large"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            />
+        
+        
+        <toolkit:Expander>
+            <toolkit:Expander.Header>
+                <Label Text="Adding an exercise"
+               FontAttributes="Bold"
+               FontSize="Medium" />
+            </toolkit:Expander.Header>
+            <HorizontalStackLayout>
+                <Label Text="Click the plus icon to start creating an exercise"
+                  />
+            </HorizontalStackLayout>
+            </toolkit:Expander>
+        
+        
+        <toolkit:Expander>
+            <toolkit:Expander.Header>
+                <Label Text="Making an exercise"
+                  FontAttributes="Bold"
+                    FontSize="Medium" />
+            </toolkit:Expander.Header>
+            <HorizontalStackLayout>
+                <Label Text="Use the steppers to determine the sets and reps"
+                                        />
+            </HorizontalStackLayout>
+        </toolkit:Expander>
+        
+
+        <toolkit:Expander>
+            <toolkit:Expander.Header>
+                <Label Text="Removing an exercise"
+                     FontAttributes="Bold"
+                     FontSize="Medium" />
+            </toolkit:Expander.Header>
+            <HorizontalStackLayout>
+                <Label Text="Swipe left on an exercise and click the pink button"
+                      />
+            </HorizontalStackLayout>
+            </toolkit:Expander>
+        
+        
+        <toolkit:Expander>
+            <toolkit:Expander.Header>
+                <Label Text="Viewing/Updating an exercise"
+                      FontAttributes="Bold"
+                      FontSize="Medium" />
+            </toolkit:Expander.Header>
+            <HorizontalStackLayout>
+                <Label Text="Click the desired exercise to view and edit its details"
+                                                     />
+            </HorizontalStackLayout>
+
+        </toolkit:Expander>
+    </VerticalStackLayout>
+       
+    
+    
+    
+    
+    
+    
+    
+</ContentPage>

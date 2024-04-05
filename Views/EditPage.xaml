@@ -90,7 +90,7 @@
         TextColor="LightYellow"
         Text="{Binding Exercise.Reps}"
 
-    />
+         />
 
 
 

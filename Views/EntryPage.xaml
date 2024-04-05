@@ -72,8 +72,9 @@
         <Label x:Name="setVal"
           Grid.Row="3" 
           Grid.Column="2"
-          BackgroundColor="Lavender"
+          BackgroundColor="MidnightBlue"
           FontSize="20"
+          TextColor="LightYellow"
           Text="{Binding ExerciseSets}"
        
        />
@@ -82,8 +83,9 @@
         <Label x:Name="repVal"
                Grid.Row="4" 
                Grid.Column="2"
-               BackgroundColor="Lavender"
+               BackgroundColor="Indigo"
                FontSize="20"
+               TextColor="LightYellow"
                Text="{Binding ExerciseReps}"
 
            />
