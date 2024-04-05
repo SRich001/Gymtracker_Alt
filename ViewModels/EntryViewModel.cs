@@ -47,6 +47,7 @@ namespace GymTracker.ViewModels
             await _dataService.CreateExercise(exercise);
 
             await Shell.Current.GoToAsync("BackHome");
+            await Shell.Current.DisplayAlert("Exercise created", "Check it out!", "Sounds good!");
 
         }
 

@@ -23,7 +23,8 @@
                Grid.ColumnSpan="3"
                HorizontalOptions="Center"
                FontSize="25"
-               Text="My Exercise Routine:"/>
+               Text="My Exercise Routine:"
+               FontAttributes="Bold"/>
         
         
         <Button Text="+"

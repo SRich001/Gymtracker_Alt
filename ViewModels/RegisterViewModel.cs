@@ -33,9 +33,9 @@ namespace GymTracker.ViewModels
 
         [RelayCommand]
         async Task createUser()
-        {
-            await _client.Auth.SignUp(_email, _password);
-            await Shell.Current.GoToAsync("//LoginPage");
+        {           
+            await _client.Auth.SignUp(_email, _password);           
+            await Shell.Current.GoToAsync("//LoginPage");            
         }
 
         [RelayCommand]

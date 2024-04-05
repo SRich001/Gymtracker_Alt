@@ -24,6 +24,11 @@
               ContentTemplate="{DataTemplate local:HomePage}"
               Route="HomePage"/>
     </Tab>
+    <Tab Title="Guide">
+        <ShellContent
+          ContentTemplate="{DataTemplate local:GuidePage}"
+          Route="GuidePage"/>
+    </Tab>
     <Tab Title="Settings">
             <ShellContent
               ContentTemplate="{DataTemplate local:SettingsPage}"
