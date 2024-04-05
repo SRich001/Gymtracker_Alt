@@ -4,9 +4,9 @@ namespace GymTracker.Views;
 
 public partial class GuidePage : ContentPage
 {
-	public GuidePage(GuideViewModel vm)
+	public GuidePage()
 	{
 		InitializeComponent();
-		BindingContext = vm;
+		
 	}
 }
