@@ -14,15 +14,31 @@ application so I have provided "day" and "night" themes in order to further push
 Overall, I believe this would be quite the convenient app for gym-goers as this provides a simple way 
 of keeping track of exercises whilst also being able to update their directions and intensity at will.
 
+(Note: The guide page says to swipe left on an exercise to remove it when it should say to swipe right)
 
 ## Summary of Features:
 
 * Users can create an account and log in. 
 * Users can add new exercises to their routine.
 * Users can click on a specific exercise and view its description.
-* Users can view and edit an exercise they clicked on.
+* Users can edit an exercise they clicked on.
 * Users can delete a specific exercise in their routine.
 * Users can change the app theme between light and dark mode in the apps settings. 
+
+## Tutorial References:
+
+
+Collection View Tutorial:
+
+https://www.youtube.com/watch?v=l5qJRYwhyOY&list=PLdo4fOcmZ0oUBAdL2NwBpDs32zwGqb9DY&index=4
+
+Supabase Tutorial:
+
+https://hackernoon.com/creating-a-books-tracker-app-with-net-maui-and-supabase
+
+MVVM Tutorial:
+
+https://www.youtube.com/watch?v=5Qga2pniN78&list=PLdo4fOcmZ0oUBAdL2NwBpDs32zwGqb9DY&index=5&pp=iAQB
 
 
 
