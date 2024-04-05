@@ -35,14 +35,14 @@ namespace GymTracker.ViewModels
         async Task createUser()
         {
             await _client.Auth.SignUp(_email, _password);
-            await Shell.Current.GoToAsync("BackHome");
+            await Shell.Current.GoToAsync("//LoginPage");
         }
 
         [RelayCommand]
         async Task Cancel()
         {
             
-            await Shell.Current.GoToAsync(nameof(LoginPage));
+            await Shell.Current.GoToAsync("..");
         }
 
 

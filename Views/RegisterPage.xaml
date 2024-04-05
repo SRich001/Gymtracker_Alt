@@ -7,33 +7,59 @@
              x:DataType="viewmodel:RegisterViewModel"
              Title="">
 
-    <Grid RowDefinitions="20*, 20*, 20*, 20*, 20*"
+    <Grid RowDefinitions="10*, 20*, 20*, 10*, 10*, 40*"
           ColumnDefinitions="30*, 60*"
           Padding="10"
           ColumnSpacing="10"
           RowSpacing="10">
 
-       <Entry Placeholder="Enter email here"
-       Text="{Binding Email}"
-       Grid.Row="1"
-       Grid.Column="1"/>
+        <Label
+               Grid.Row="0"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"
+               HorizontalOptions="Center"
+               FontSize="25"
+               Text="Enter details for registration"
+           />
 
-       <Entry Placeholder="Enter password here"
-        Text="{Binding Password}"
-        IsPassword="True"
-        Grid.Row="2"
-        Grid.Column="1"/>
+        
+
+        <VerticalStackLayout Padding="10" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2">
 
 
-        <Button Grid.Row="3"
+            <Label Text="Enter Email"/>
+            <Frame CornerRadius="10" Padding="3" Margin="0,10,0,0">
+                <Entry
+                      Text="{Binding Email}"                                                                      
+                         />
+            </Frame>
+
+         
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Padding="10" Grid.Column="0"  Grid.Row="2" Grid.ColumnSpan="2">
+
+            <Label Text="Enter Password"/>
+            <Frame CornerRadius="10" Padding="3" Margin="0,10,0,0">
+                <Entry  
+                        IsPassword="True"
+                        Text="{Binding Password}"/>
+            </Frame>
+
+
+        </VerticalStackLayout>
+
+       
+
+       <Button Grid.Row="3"
                Grid.Column="1"
                Command="{Binding createUserCommand}"
-               Text="Submit"/>
+              Text="Submit"/>
 
-        <Button Grid.Row="3"
+       <Button Grid.Row="3"
              Grid.Column="0"
               Command="{Binding CancelCommand}"
-            Text="Cancel"/>
+           Text="Cancel"/>
 
 
 
